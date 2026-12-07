@@ -931,12 +931,21 @@ def main():
 
     config = load_config()
 
+    # Allow the environment (e.g. Railway) to supply secrets without
+    # committing them to a file. Env vars override config.json.
+    env_token = os.environ.get("DISCORD_TOKEN")
+    if env_token:
+        config["token"] = env_token
+    env_guild = os.environ.get("DISCORD_GUILD_ID")
+    if env_guild and env_guild.isdigit():
+        config["guild_id"] = int(env_guild)
+
     if not config.get("token") or config["token"] == "YOUR_BOT_TOKEN_HERE":
-        log.error("No bot token found in config.json. Set 'token' and restart.")
+        log.error("No bot token found. Set the DISCORD_TOKEN env var or 'token' in config.json.")
         sys.exit(1)
 
     if not config.get("guild_id"):
-        log.error("No guild_id set in config.json.")
+        log.error("No guild_id set. Set the DISCORD_GUILD_ID env var or 'guild_id' in config.json.")
         sys.exit(1)
 
     bot = TicketBot(config=config, log=log)

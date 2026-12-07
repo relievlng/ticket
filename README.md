@@ -48,6 +48,10 @@ Required intents: Server Members and Message Content (enable them in the Discord
 - `--log-dir PATH` - change the log directory (default `logs`)
 - `--config PATH` - use a different config file (default `config.json`)
 
+## Deploying (Railway / environment variables)
+
+For hosted deploys, supply the token as an environment variable instead of a file. `DISCORD_TOKEN` and `DISCORD_GUILD_ID` override the values in `config.json`, so the token never has to live in a committed file. Set them in your host's dashboard (e.g. Railway Variables) and leave `config.json` for the non-secret settings.
+
 ## Notes
 
-`config.json`, `tickets.json`, and `logs/` are gitignored so your token and runtime data stay out of the repo.
+`config.json`, `tickets.json`, and `logs/` are gitignored so your token and runtime data stay out of the repo. Never paste your bot token into chats, issues, or commits. If it leaks, reset it in the Discord Developer Portal (Bot -> Reset Token).

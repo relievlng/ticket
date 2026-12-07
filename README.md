@@ -48,9 +48,35 @@ Required intents: Server Members and Message Content (enable them in the Discord
 - `--log-dir PATH` - change the log directory (default `logs`)
 - `--config PATH` - use a different config file (default `config.json`)
 
-## Deploying (Railway / environment variables)
+## Environment variables
 
-For hosted deploys, supply the token as an environment variable instead of a file. `DISCORD_TOKEN` and `DISCORD_GUILD_ID` override the values in `config.json`, so the token never has to live in a committed file. Set them in your host's dashboard (e.g. Railway Variables) and leave `config.json` for the non-secret settings.
+`DISCORD_TOKEN` and `DISCORD_GUILD_ID` override the values in `config.json`, so the token never has to live in a committed file. Set them in your shell, a `.env` file, or your host's dashboard.
+
+## Deploy to a VPS (systemd)
+
+On the server (Debian/Ubuntu shown):
+
+```bash
+# 1. Prerequisites
+sudo apt update && sudo apt install -y python3 python3-venv git
+
+# 2. Get the code
+sudo git clone https://github.com/relievlng/ticket /opt/ticket-bot
+cd /opt/ticket-bot
+
+# 3. Set up venv, deps, and the systemd service
+sudo bash deploy/deploy.sh
+
+# 4. Add your secrets and settings
+sudo nano .env          # DISCORD_TOKEN, DISCORD_GUILD_ID
+sudo nano config.json   # channel IDs, role IDs, categories
+
+# 5. Start it
+sudo systemctl restart ticket-bot
+journalctl -u ticket-bot -f   # watch logs
+```
+
+The service auto-starts on boot and restarts on crash. `deploy/ticket-bot.service` is a reference copy of the unit; `deploy.sh` generates the real one with the correct paths. To run it under a dedicated non-root user, create one and add `User=ticketbot` under `[Service]`.
 
 ## Notes
 

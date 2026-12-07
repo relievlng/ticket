@@ -1,0 +1,79 @@
+{
+  "token": "YOUR_BOT_TOKEN_HERE",
+  "guild_id": 0,
+  "log_channel_id": 0,
+  "ticket_category_id": 0,
+  "support_role_ids": [],
+  "admin_role_ids": [],
+  "transcript_channel_id": 0,
+  "max_tickets_per_user": 3,
+  "auto_close_hours": 48,
+  "ticket_prefix": "ticket",
+  "embed_color": "#5865F2",
+  "embed_color_success": "#57F287",
+  "embed_color_error": "#ED4245",
+  "embed_color_warning": "#FEE75C",
+  "panel": {
+    "title": "Support Center",
+    "description": "Need help? Click a button below to open a ticket.",
+    "thumbnail_url": "",
+    "footer_text": "Support System v2"
+  },
+  "ticket_categories": [
+    {
+      "id": "general",
+      "label": "General Support",
+      "emoji": "💬",
+      "description": "General questions and help",
+      "style": "primary",
+      "modal_title": "General Support Ticket",
+      "questions": [
+        {"id": "issue", "label": "Describe your issue", "placeholder": "What do you need help with?", "required": true, "long": true},
+        {"id": "priority", "label": "Priority (low/medium/high)", "placeholder": "How urgent is this?", "required": false, "long": false}
+      ],
+      "ping_roles": true,
+      "ticket_message": "Thanks for reaching out! A staff member will assist you shortly."
+    },
+    {
+      "id": "billing",
+      "label": "Billing",
+      "emoji": "💳",
+      "description": "Payment and billing issues",
+      "style": "success",
+      "modal_title": "Billing Ticket",
+      "questions": [
+        {"id": "order_id", "label": "Order ID / Transaction ID", "placeholder": "e.g. CH_xxxx or INV-001", "required": true, "long": false},
+        {"id": "issue", "label": "Describe the billing issue", "placeholder": "What went wrong with your order?", "required": true, "long": true}
+      ],
+      "ping_roles": true,
+      "ticket_message": "Billing support has been notified. Please wait while we review your case."
+    },
+    {
+      "id": "report",
+      "label": "Report a User",
+      "emoji": "🚨",
+      "description": "Report a rule-breaking user",
+      "style": "danger",
+      "modal_title": "User Report",
+      "questions": [
+        {"id": "user", "label": "Username / ID of reported user", "placeholder": "e.g. username#0000 or 123456789", "required": true, "long": false},
+        {"id": "reason", "label": "Reason for report", "placeholder": "What did they do?", "required": true, "long": true},
+        {"id": "evidence", "label": "Evidence (links/screenshots if any)", "placeholder": "Paste any image links or info", "required": false, "long": false}
+      ],
+      "ping_roles": false,
+      "ticket_message": "Your report has been received and will be reviewed privately."
+    }
+  ],
+  "messages": {
+    "ticket_opened": "✅ Your ticket has been created: {channel}",
+    "ticket_closed": "🔒 Ticket closed by {user}.",
+    "ticket_deleted": "🗑️ Ticket deleted by {user}.",
+    "ticket_claimed": "🙋 Ticket claimed by {user}.",
+    "ticket_unclaimed": "↩️ Ticket unclaimed by {user}.",
+    "ticket_added_user": "➕ {added_user} was added to this ticket by {user}.",
+    "ticket_removed_user": "➖ {removed_user} was removed from this ticket by {user}.",
+    "max_tickets": "❌ You already have the maximum number of open tickets ({max}).",
+    "no_permission": "❌ You don't have permission to do that.",
+    "already_closed": "❌ This ticket is already closed."
+  }
+}
